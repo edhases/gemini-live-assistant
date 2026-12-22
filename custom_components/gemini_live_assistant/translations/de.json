@@ -1,0 +1,78 @@
+{
+  "title": "Gemini Live Assistant",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Gemini-API-Schlüssel",
+        "description": "Erstelle unter https://aistudio.google.com/apikey einen API-Schlüssel und füge ihn unten ein.",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ungültiger API-Schlüssel.",
+      "cannot_connect": "Die Gemini-API ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieser API-Schlüssel ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen für den Gemini-Assistenten",
+        "description": "Richte das Konversationsmodell, die Steuerung von Home Assistant und die Stimme ein.",
+        "data": {
+          "chat_model": "Chatmodell",
+          "prompt": "Systemanweisung",
+          "llm_hass_api": "APIs zur Steuerung von Home Assistant",
+          "temperature": "Temperatur",
+          "max_tokens": "Maximale Anzahl an Ausgabetokens",
+          "enable_live": "Gemini-Live-Modul aktivieren",
+          "live_model": "Live-Modell",
+          "live_voice": "Live-Stimme",
+          "stt_model": "Modell für die Spracherkennung",
+          "tts_model": "Modell für die Sprachausgabe",
+          "tts_voice": "Stimme für die Sprachausgabe"
+        },
+        "data_description": {
+          "chat_model": "Textmodell des Konversationsagenten für den Chat und die Sprachpipeline von Assist (STT → Modell → TTS). Jede Anfrage wird unabhängig verarbeitet.",
+          "prompt": "Systemanweisungen für den Assistenten. Standardmäßig soll er über GetLiveContext nur das jeweils benötigte Gerät oder den benötigten Bereich abrufen.",
+          "llm_hass_api": "Stellt die Werkzeuge von Home Assistant (Assist) bereit, damit Gemini Geräte steuern und Zustände lesen kann.",
+          "temperature": "Kreativität des Textmodells (0 = deterministisch, 2 = sehr kreativ).",
+          "max_tokens": "Maximale Anzahl an Tokens in der Modellantwort.",
+          "enable_live": "EXPERIMENTELL: Aktiviert das Echtzeitmodul Gemini Live. Der Standarddialog von Assist verwendet es nicht. Es erfordert einen eigenen Audioclient, der eine WebSocket-Verbindung wie bei einem Telefonat offen hält.",
+          "live_model": "Echtzeit-Audiomodell für das Live-Modul. Der textbasierte Konversationsagent verwendet es nicht.",
+          "live_voice": "Stimme des Live-Moduls.",
+          "stt_model": "Modell, mit dem die Assist-Pipeline deine Sprache in Text umwandelt.",
+          "tts_model": "Modell, mit dem die Assist-Pipeline die Antwort vorliest.",
+          "tts_voice": "Stimme für die Sprachausgabe (z. B. Puck, Kore, Charon)."
+        }
+      }
+    }
+  },
+  "device": {
+    "gemini_live_assistant": {
+      "name": "Gemini Live Assistant"
+    }
+  },
+  "entity": {
+    "conversation": {
+      "gemini_live_assistant": {
+        "name": "Gemini Live Assistant"
+      }
+    },
+    "stt": {
+      "gemini_stt": {
+        "name": "Gemini-Spracherkennung"
+      }
+    },
+    "tts": {
+      "gemini_tts": {
+        "name": "Gemini-Sprachausgabe"
+      }
+    }
+  }
+}
